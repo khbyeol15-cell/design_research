@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOTD ☁️ Today's Look</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Noto+Sans+KR:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-color: #FAFAFC;      
+      --white: #FFFFFF;         
+      --pink-main: #FFB6C1;     
+      --pink-light: #FFF0F3;    
+      --blue-main: #A2C8F0;     
+      --blue-light: #F0F6FC;    
+      --text-main: #5C6274;     
+      --text-sub: #9BA3B5;      
+      --shadow: rgba(162, 200, 240, 0.15); 
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 그라데이션 제거 -> 솔리드 연분홍색으로 변경 */
+    .ticker-bar {
+      background-color: var(--pink-main);
+      color: var(--white);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.6rem;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3.5rem 2.5rem 1.2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 252, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #EBEFF5;
+    }
+
+    /* 텍스트 그라데이션 제거 -> 깔끔한 세리프 단색 처리 */
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      letter-spacing: 0.15em;
+      margin-top: 0.3rem;
+    }
+
+    .date-badge {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--white);
+      color: var(--blue-main);
+      border: 1px solid var(--blue-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.8rem 5rem;
+    }
+
+    .headline {
+      text-align: center;
+      margin-bottom: 2.8rem;
+      animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    /* 영문 폰트 세리프체로 변경 */
+    .headline h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .headline h1 .pop { color: var(--pink-main); }
+    .headline p { font-size: 0.95rem; color: var(--text-sub); font-weight: 600; margin-top: 0.5rem; }
+
+    .outfit-stage {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      animation: popIn 0.6s 0.1s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .outfit-card {
+      background: var(--white);
+      border: 1px solid #EBEFF5;
+      border-radius: 24px;
+      padding: 2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .outfit-card:hover { transform: translateY(-5px); }
+
+    .top-label { color: var(--pink-main); background: var(--pink-light); }
+    .bottom-label { color: var(--blue-main); background: var(--blue-light); }
+
+    .card-label {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .photo-area {
+      width: 180px;
+      height: 200px;
+      border-radius: 20px;
+      background: #F8F9FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid #EBEFF5;
+    }
+
+    .photo-area img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-area img[src=""] { opacity: 0; }
+
+    .clothing-name { font-weight: 700; font-size: 1.1rem; color: var(--text-main); text-align: center; margin-top: 0.5rem; }
+    .clothing-detail { font-size: 0.8rem; color: var(--text-sub); font-weight: 600; text-align: center; }
+    .color-swatch { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #EBEFF5; flex-shrink: 0; }
+
+    .connector { display: flex; flex-direction: column; align-items: center; }
+    .connector-icon { font-size: 1.8rem; animation: float 2.5s ease-in-out infinite; opacity: 0.7; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .style-tip {
+      background: var(--white);
+      border: 1px solid #EBEFF5;
+      border-left: 4px solid var(--blue-main);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+      animation: popIn 0.6s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .tip-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .tip-content { display: flex; flex-direction: column; gap: 0.3rem; }
+    .tip-label { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; color: var(--blue-main); font-weight: 700;}
+    .tip-text { font-size: 0.9rem; font-weight: 600; color: var(--text-main); line-height: 1.6; }
+
+    .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: popIn 0.6s 0.28s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .btn { padding: 0.9rem 2.2rem; font-family: 'Noto Sans KR', sans-serif; font-size: 0.95rem; font-weight: 700; border: none; border-radius: 999px; cursor: pointer; transition: all 0.25s ease; }
+    
+    /* 버튼 그라데이션 제거 -> 솔리드 연하늘색으로 변경 */
+    .btn-primary { background-color: var(--blue-main); color: var(--white); box-shadow: 0 6px 16px var(--shadow); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(162, 200, 240, 0.4); }
+    .btn-secondary { background-color: var(--white); color: var(--text-main); border: 1px solid #EBEFF5; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    .btn-secondary:hover { border-color: var(--blue-main); color: var(--blue-main); transform: translateY(-2px); }
+
+    .shuffling .outfit-card { animation: fadeScale 0.4s ease; }
+    @keyframes fadeScale { 0% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.95); } 100% { opacity:1; transform:scale(1); } }
+    @keyframes popIn { from { opacity:0; transform:scale(0.9) translateY(15px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+    .history-section { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #EBEFF5; animation: popIn 0.6s 0.38s cubic-bezier(0.34,1.56,0.64,1) both; }
+    .section-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 1.6rem; color: var(--text-main); margin-bottom: 1rem; }
+    .history-scroll { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: var(--blue-main) transparent; }
+    .history-item { flex-shrink: 0; background: var(--white); border: 1px solid #EBEFF5; border-radius: 18px; padding: 1rem 1.4rem; font-size: 0.85rem; color: var(--text-main); font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.02); text-align: center; }
+    .history-item .h-date { font-family: 'Quicksand', sans-serif; font-size: 0.75rem; color: var(--blue-main); font-weight: 700; margin-bottom: 0.6rem; }
+
+    @media (max-width: 620px) {
+      header { padding: 3rem 1.5rem 1rem; } main { padding: 1.5rem 1.2rem 4rem; }
+      .outfit-stage { grid-template-columns: 1fr; gap: 1rem; } .connector { flex-direction: row; margin: 0.2rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ticker-bar">daily outfit inspiration ☁️ daily outfit inspiration</div>
+
+<header>
+  <div>
+    <div class="logo">My OOTD</div>
+    <div class="logo-sub">오늘의 코디</div>
+  </div>
+  <div class="date-badge" id="headerDate"></div>
+</header>
+
+<main>
+  <div class="headline">
+    <h1>What's Your <span class="pop">Vibe</span> Today?</h1>
+    <p>포근하고 깔끔한 나만의 데일리 룩을 찾아보세요.</p>
+  </div>
+
+  <div class="outfit-stage" id="outfitStage">
+
+    <div class="outfit-card">
+      <div class="card-label top-label">Top</div>
+      <div class="photo-area">
+        <img id="topImage" src="" alt="상의" />
+      </div>
+      <div class="clothing-name" id="topName">—</div>
+      <div class="clothing-detail" id="topDetail">—</div>
+      <div class="color-swatch">
+        <div class="swatch-dot" id="topColor"></div>
+        <span id="topColorName">—</span>
+      </div>
+    </div>
+
+    <div class="connector">
+      <div class="connector-icon">🫧</div>
+    </div>
+
+    <div class="outfit-card">
+      <div class="card-label bottom-label">Bottom</div>
+      <div class="photo-area">
+        <img id="bottomImage" src="" alt="하의" />
+      </div>
+      <div class="clothing-name" id="bottomName">—</div>
+      <div class="clothing-detail" id="bottomDetail">—</div>
+      <div class="color-swatch">
+        <div class="swatch-dot" id="bottomColor"></div>
+        <span id="bottomColorName">—</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="style-tip">
+    <div class="tip-icon">🕊️</div>
+    <div class="tip-content">
+      <div class="tip-label">Style Tip of the day</div>
+      <div class="tip-text" id="tipText">—</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="shuffleOutfit()">✨ 새로운 무드 보기</button>
+    <button class="btn btn-secondary" onclick="saveToHistory()">🤍 룩 저장하기</button>
+  </div>
+
+  <div class="history-section">
+    <div class="section-title">My Lookbook</div>
+    <div class="history-scroll" id="historyScroll">
+      <div style="font-size:0.9rem; color:#9BA3B5; font-weight:600; padding:0.5rem 0;">아직 저장된 룩이 없어요. 마음에 드는 코디를 기록해 보세요. 🫧</div>
+    </div>
+  </div>
+</main>
+
+<script>
+  // 💡 상의 10개 (내 아이템으로 수정하세요!)
+  const tops = [
+    { name: 'pink sleeveless ', detail: 'slim fit, summer', colorHex: '#FAACBF', colorName: 'baby pink', image: 'pink1.jpg' },
+    { name: 'black croptop', detail: 'crop-fit, summer', colorHex: '#222222', colorName: 'black', image: 'black1.jpg' },
+    { name: 'star-hoodie', detail: 'regular fit, spring&summer', colorHex: '#44444E', colorName: 'dark gray', image: 'black2.jpg' },
+    { name: 'babyblue scarf&top ', detail: 'regular fit, spring&summer', colorHex: '#C6E7FF', colorName: 'baby blue', image: 'blue1.jpg' },
+    { name: 'babyblue off-shoulder', detail: 'slim fit, summer', colorHex: '#C6E7FF', colorName: 'baby blue', image: 'blue2.jpg' },
+    { name: 'gray off-shoulder', detail: 'slim fit, summer', colorHex: '#B7B7B7', colorName: 'gray', image: 'grey1.jpg' },
+    { name: 'gray hoodie', detail: 'loose-fit, spring&autumn', colorHex: '#B7B7B7', colorName: 'gray', image: 'grey2.jpg' },
+    { name: 'white croptop', detail: 'regular fit, spring&summer', colorHex: '#FFFFFF', colorName: 'white', image: 'white1.jpg' },
+    { name: 'black&white croptop', detail: 'slim fit, summer', colorHex: '#FFFFFF', colorName: 'black&white', image: 'white2.jpg' },
+    { name: 'beige off-shoulder', detail: 'slim fit, summer', colorHex: '#FFFFF0', colorName: 'beige', image: 'white3.jpg' }
+  ];
+
+  // 💡 하의 10개 (내 아이템으로 수정하세요!)
+  const bottoms = [
+    { name: 'star-patch pants', detail: 'regular fit, all-seasons', colorHex: '#44444E', colorName: 'dark gray', image: 'under_b1.jpg' },
+    { name: 'ruffled skirt', detail: 'ruffled fit, summer', colorHex: '#393E46', colorName: 'pale black', image: 'under_b2.jpg' },
+    { name: 'ruffled pants', detail: 'ruffled fit, all-seasons', colorHex: '#7AAACE', colorName: 'blue', image: 'under_bl1.jpg' },
+    { name: 'mini frilled skirt', detail: 'frilled skirt, summer', colorHex: '#C6E7FF', colorName: 'baby blue', image: 'under_bl2.jpg' },
+    { name: 'midi frilled skirt', detail: 'frilled skirt, spring&autumn', colorHex: '#B7B7B7', colorName: 'gray', image: 'under_dot1.jpg' },
+    { name: 'gray ribbon skirt', detail: 'mini skirt, spring&summer', colorHex: '#B7B7B7', colorName: 'gray', image: 'under_g1.jpg' },
+    { name: 'mini jean skirt', detail: 'mini skirt, summer', colorHex: '#355872', colorName: 'jean', image: 'under_j1.jpg' },
+    { name: 'white frilled skirt', detail: 'frilled skirt, summer', colorHex: '#FFFFFF', colorName: 'white', image: 'under_w1.jpg' },
+    { name: 'balletcore skirt', detail: 'mini skirt, spring&summer', colorHex: '#FFFFFF', colorName: 'white', image: 'under_w2.jpg' },
+    { name: 'twin ribbon skirt', detail: 'A line, spring&summer', colorHex: '#B7B7B7', colorName: 'gray', image: 'under_3.jpg' }
+  ];
+
+  const tips = [
+    'lovely mood 🤍',
+    'pale colors... ☁️',
+    'neutral colors...🫧',
+    'clean-girl-core 🕊️',
+    'beloved details 🎀',
+    'maybe angel-core...?🪽'
+  ];
+
+  let history = [];
+  let currentTop = null;
+  let currentBottom = null;
+
+  function seededRandom(seed) {
+    let x = Math.sin(seed) * 10000;
+    return x - Math.floor(x);
+  }
+
+  function getDailyOutfit() {
+    const seed = Math.floor(new Date().getTime() / 86400000);
+    return {
+      top:    tops[Math.floor(seededRandom(seed * 7 + 1) * tops.length)],
+      bottom: bottoms[Math.floor(seededRandom(seed * 7 + 2) * bottoms.length)],
+      tip:    tips[Math.floor(seededRandom(seed * 7 + 3) * tips.length)],
+    };
+  }
+
+  function getRandomOutfit() {
+    return {
+      top:    tops[Math.floor(Math.random() * tops.length)],
+      bottom: bottoms[Math.floor(Math.random() * bottoms.length)],
+      tip:    tips[Math.floor(Math.random() * tips.length)],
+    };
+  }
+
+  function renderOutfit({ top, bottom, tip }) {
+    currentTop = top; currentBottom = bottom;
+    
+    document.getElementById('topImage').src = top.image;
+    document.getElementById('bottomImage').src = bottom.image;
+
+    document.getElementById('topName').textContent = top.name;
+    document.getElementById('topDetail').textContent = top.detail;
+    document.getElementById('topColor').style.background = top.colorHex;
+    document.getElementById('topColorName').textContent = top.colorName;
+    
+    document.getElementById('bottomName').textContent = bottom.name;
+    document.getElementById('bottomDetail').textContent = bottom.detail;
+    document.getElementById('bottomColor').style.background = bottom.colorHex;
+    document.getElementById('bottomColorName').textContent = bottom.colorName;
+    
+    document.getElementById('tipText').textContent = tip;
+  }
+
+  function shuffleOutfit() {
+    const stage = document.getElementById('outfitStage');
+    stage.classList.add('shuffling');
+    setTimeout(() => {
+      stage.classList.remove('shuffling');
+      renderOutfit(getRandomOutfit());
+    }, 380);
+  }
+
+  function saveToHistory() {
+    if (!currentTop || !currentBottom) return;
+    const d = new Date();
+    history.unshift({ top: currentTop, bottom: currentBottom, date: `${d.getMonth()+1}/${d.getDate()}` });
+    document.getElementById('historyScroll').innerHTML = history.map(h =>
+      `<div class="history-item">
+        <div class="h-date">${h.date} Record</div>
+        <div style="margin-bottom: 4px;">${h.top.name}</div>
+        <div style="color:var(--blue-main);font-size:0.8rem;margin:6px 0;">+</div>
+        <div>${h.bottom.name}</div>
+      </div>`
+    ).join('');
+  }
+
+  const d = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('headerDate').textContent = `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+
+  renderOutfit(getDailyOutfit());
+</script>
+</body>
+</html>
